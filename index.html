@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Saar — CHEM U110 + PHY U110 Compre Companion</title>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d1b18;--muted:#6b665e;--line:#e6e1d8;--acc:#b4502d;--acc2:#2d6cb4;--ok:#2e7d4f;--bad:#b3261e;--chip:#f2ede4}
+body.dark{--bg:#141311;--card:#1d1c19;--ink:#ece8e1;--muted:#a39d93;--line:#34312c;--acc:#e07a52;--acc2:#6ea2e0;--ok:#5cbf85;--bad:#ef6b62;--chip:#2a2824}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:920px;margin:auto;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.15rem;margin-right:auto}
+.brand span{color:var(--acc)}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit;font-weight:600}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.icon{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;width:36px;height:36px;cursor:pointer}
+#search{flex-basis:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+main{max-width:920px;margin:auto;padding:16px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.hero h1{margin:0 0 6px;font-size:1.4rem}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{background:var(--chip);border-radius:999px;padding:4px 10px;font-size:.85rem}
+.progress{height:8px;background:var(--chip);border-radius:99px;overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.toc a{font-size:.85rem;color:var(--acc2);text-decoration:none;background:var(--chip);padding:3px 9px;border-radius:8px}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px;font-weight:700}
+details.sec>summary::-webkit-details-marker{display:none}
+summary .num{background:var(--acc);color:#fff;border-radius:8px;min-width:30px;text-align:center;padding:2px 6px;font-size:.85rem}
+summary .done{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:500;font-size:.85rem;color:var(--muted)}
+summary input{width:18px;height:18px;accent-color:var(--ok)}
+.body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.lead{font-weight:600;margin-top:12px}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;background:var(--chip);border-left:3px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.92rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--chip)}
+h4{margin:14px 0 4px;color:var(--acc)}
+ul{padding-left:20px;margin:6px 0}
+.mcq{background:var(--chip);border-radius:10px;padding:10px 12px;margin-top:10px}
+.mcq b{color:var(--acc2)}
+.quiz .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.quiz .opts{display:grid;gap:6px;margin-top:8px}
+.quiz button.o{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;border-radius:8px;cursor:pointer;font:inherit}
+.quiz button.o.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.quiz button.o.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.quiz .why{display:none;margin-top:8px;font-size:.92rem;color:var(--muted)}
+.quiz .q.answered .why{display:block}
+.score{position:sticky;bottom:10px;background:var(--acc2);color:#fff;border-radius:999px;padding:8px 16px;width:max-content;margin:12px auto 0;font-weight:700}
+.hide{display:none!important}
+footer{max-width:920px;margin:auto;padding:24px 16px 40px;color:var(--muted);font-size:.85rem;text-align:center}
+mark{background:#ffe08a;color:#000}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand">Lab <span>Saar</span></div>
+<button class="tab on" data-g="chem">🧪 Chemistry · 2 PM</button>
+<button class="tab" data-g="phy">🔬 Physics · 3 PM</button>
+<button class="icon" id="dark" title="Dark mode">◐</button>
+<input id="search" type="search" placeholder="Search a topic, reagent or formula (e.g. KSCN, Rf, Kater)…">
+</div></header>
+
+<main>
+<!-- ================= CHEMISTRY ================= -->
+<section id="chem" class="guide">
+<div class="hero">
+<h1>CHEM U110 Chemistry Lab — Compre Guide</h1>
+<div>Starts <b>2:00 PM, 29 Nov</b> · 50 min · closed book · <b>no negative marking</b>: answer everything.</div>
+<div class="meta"><span class="pill">Be seated by 1:50</span><span class="pill">&gt;10 min late = absent</span><span class="pill">Own calculator, no swapping</span><span class="pill">Mark on question paper</span><span class="pill">Submit rough sheet</span></div>
+<div class="progress"><i id="chem-bar"></i></div>
+<div style="font-size:.85rem;color:var(--muted);margin-top:4px"><span id="chem-count">0</span> topics done · tick the box on each topic as you finish it</div>
+<div class="toc" id="chem-toc"></div>
+</div>
+
+<details class="sec" id="c1"><summary><span class="num">1</span>Total hardness of water with EDTA<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<p class="lead">Complexometric titration: EDTA binds Ca²⁺/Mg²⁺ 1:1 at pH 10; EBT goes wine red → blue at the end point.</p>
+<ul>
+<li>Hardness from Ca²⁺ and Mg²⁺, reported as mg/L (ppm) of <b>CaCO₃</b>.</li>
+<li>Temporary: bicarbonates (Ca(HCO₃)₂), removed by boiling. Permanent: CaSO₄, CaCl₂, MgCl₂.</li>
+<li>EDTA is hexadentate (2 N + 4 O), always <b>1:1</b>. Na₂EDTA is a <b>secondary standard</b>, standardised against CaCO₃ dissolved in HCl.</li>
+<li><b>pH 10 buffer</b> (NH₃/NH₄Cl): complex formation and EBT's colour change need it.</li>
+<li>A little Mg²⁺ sharpens the end point (Ca–EBT is weak).</li>
+<li>Most stable EDTA complex among Ca, Mg, Fe²⁺, Co²⁺: transition metal (past answer: Fe²⁺).</li>
+</ul>
+<h4>Indicator</h4>
+<ul><li>Start: M²⁺ + HIn²⁻ → MIn⁻ (<b>wine red</b>)</li><li>End: MIn⁻ + EDTA → M–EDTA + HIn²⁻ (<b>blue</b>)</li></ul>
+<div class="f">1000 mL of 1 M EDTA ≡ 100 g CaCO₃ &nbsp;⇒&nbsp; Hardness (ppm) = M × V<sub>EDTA</sub> × 100 × 1000 / V<sub>sample</sub></div>
+<div class="mcq"><b>Past numericals:</b> 35 mL, 9.70 mL of 0.01 M → <b>277 ppm</b> · 50 mL, 25.0 mL of 0.015 M → <b>750 ppm</b> · 0.4 g CaCO₃/250 mL, 25 mL (0.4 mmol) needs 40 mL → EDTA = <b>0.01 M</b> · 50 mL, 10.7 mL of 0.008 M → <b>~170 ppm</b></div>
+</div></details>
+
+<details class="sec" id="c2"><summary><span class="num">2</span>Estimation of copper by iodometry<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<p class="lead">Redox titration: Cu²⁺ oxidises I⁻ to I₂; I₂ is titrated with hypo using starch.</p>
+<div class="f">2CuSO₄ + 4KI → Cu₂I₂↓ + I₂ + 2K₂SO₄ &nbsp;&nbsp;|&nbsp;&nbsp; I₂ + 2S₂O₃²⁻ → S₄O₆²⁻ + 2I⁻</div>
+<ul>
+<li>2Cu²⁺ ≡ I₂ ≡ 2S₂O₃²⁻ ⇒ <b>1 mol Cu ≡ 1 mol hypo</b>. Cu₂I₂ precipitation drives it forward.</li>
+<li>Hypo = Na₂S₂O₃·5H₂O → tetrathionate Na₂S₄O₆. Hypo is <b>not a primary standard</b> (efflorescent).</li>
+</ul>
+<h4>Procedure</h4>
+<ul><li>CuSO₄ + Na₂CO₃ till faint bluish-white ppt → acetic acid to dissolve it.</li><li>25 mL + KI → white ppt in brown solution → hypo till pale yellow → starch (dirty blue) → KSCN → hypo dropwise till blue vanishes.</li></ul>
+<table><tr><th>Reagent</th><th>Role</th></tr>
+<tr><td>Na₂CO₃</td><td>Neutralises acid; CO₂ blanket keeps O₂ out</td></tr>
+<tr><td>Acetic acid</td><td>Faintly acidic (strong acid → aerial oxidation of I⁻)</td></tr>
+<tr><td>Excess KI</td><td>I⁻ + I₂ ⇌ I₃⁻ stops iodine loss; full reduction of Cu²⁺</td></tr>
+<tr><td>Starch</td><td>Added near the end, else I₂ gets trapped</td></tr>
+<tr><td>KSCN</td><td>CuI → CuSCN, <b>releases iodine adsorbed (trapped) on the ppt</b></td></tr></table>
+<div class="mcq"><b>Seen before:</b> KSCN = expel trapped I₂ · Q = Na₂S₄O₆, R = Cu₂I₂, S = I₂ · iodometry = <b>redox</b> titration · aerial oxidation 4I⁻ + 4H⁺ + O₂ → 2I₂ + 2H₂O (Cu⁺ catalysed)</div>
+</div></details>
+
+<details class="sec" id="c3"><summary><span class="num">3</span>pH curve of an acid–base titration<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<p class="lead">Acetic acid vs NaOH on a pH meter. Equivalence = steepest jump; pH at half-equivalence = pKa.</p>
+<div class="f">pH = pKa + log([A⁻]/[HA]) &nbsp;⇒&nbsp; at V<sub>eq</sub>/2: pH = pKa</div>
+<ul>
+<li>Strong–strong: equivalence pH 7, sharp. Weak acid–strong base: pH <b>&gt; 7</b>, less sharp, buffer region before it.</li>
+<li>Equivalence from the peak of ΔpH/ΔV vs V. NaOH added in 1 mL steps, then 0.1 mL near the end.</li>
+<li>NaOH is a secondary standard → standardised with oxalic acid (phenolphthalein).</li>
+<li><b>pH meter</b>: glass electrode (Ag/AgCl in 0.1 M HCl, thin glass membrane) + calomel reference. <b>Potentiometry</b>: E = E° + 0.059 pH at 298 K. High-impedance voltmeter; calibrate with buffers.</li>
+<li>Buffers: CH₃COOH + NaOH (2:1) ✓, NH₃ + HCl (2:1) ✓, HCl + NaCl ✗. NH₄Cl solution pH &lt; 7.</li>
+</ul>
+<div class="mcq"><b>Past numericals:</b> Ka = 2×10⁻⁵, half-neutralised → pH <b>4.7</b> · 0.01 M propionic acid, Ka 1.32×10⁻⁵ → [H⁺] = √(KaC) = <b>3.63×10⁻⁴</b> · 0.01 M NH₄OH, 4.1% ionised → [OH⁻] 4.1×10⁻⁴, [H⁺] <b>2.4×10⁻¹¹</b></div>
+</div></details>
+
+<details class="sec" id="c4"><summary><span class="num">4</span>Synthesis of dibenzalacetone<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<p class="lead">Claisen–Schmidt (crossed aldol): 2 PhCHO + acetone, NaOH/aq. EtOH → yellow dibenzalacetone + 2 H₂O.</p>
+<div class="f">2 C₆H₅CHO + CH₃COCH₃ → C₆H₅CH=CH–CO–CH=CHC₆H₅ + 2 H₂O</div>
+<ul>
+<li>1,5-diphenylpenta-1,4-dien-3-one, M = 234. Mechanism: <b>enolisation → aldol → dehydration</b> (×2).</li>
+<li>Benzaldehyde has no α-H → only the electrophile, no self-condensation.</li>
+<li>0.02 mol PhCHO + 0.01 mol acetone; 2 g NaOH in 20 mL water + 15 mL EtOH, ~20 °C, 45 min; Buchner filtration; wash with cold water; recrystallise from warm ethanol.</li>
+<li>Acetone/ethanol flammable; benzaldehyde toxic.</li>
+</ul>
+<div class="mcq"><b>Likely:</b> water released = <b>2</b> · PhCHO for 1 g product = 2×106/234 = <b>0.906 g</b> · best electrophile: 4-fluorobenzaldehyde (EWG) · C=O stretch <b>lower</b> than acetone (conjugation, ~1650 vs 1715 cm⁻¹) · trans alkene J ≈ 16 Hz · excess acetone → mono product</div>
+</div></details>
+
+<details class="sec" id="c5"><summary><span class="num">5</span>Colorimetry of K₂Cr₂O₇<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<p class="lead">Plot absorbance of standards vs concentration (straight line); read the unknown off it.</p>
+<div class="f">T = I/I₀ &nbsp;·&nbsp; A = −log T = log(I₀/I) = εcl &nbsp;·&nbsp; A = 2 − log(%T)</div>
+<ul>
+<li>ε = molar absorptivity (L mol⁻¹ cm⁻¹); l usually 1 cm. A = 1 → 90% absorbed; A = 2 → 99%.</li>
+<li>Instrument: <b>source → monochromator (prism/grating/filter) → cuvette → detector (photocell) → meter</b>.</li>
+<li>Measure at <b>λmax</b>; zero with a blank. Orange dichromate absorbs blue-violet light.</li>
+<li>Beer–Lambert fails at high concentration, with pH-dependent Cr₂O₇²⁻ ⇌ CrO₄²⁻, scattering, non-monochromatic light.</li>
+<li>Dilutions: M₁V₁ = M₂V₂.</li>
+</ul>
+<div class="mcq"><b>Past:</b> l = 1/(εc) → A = 1 → intensity drops by <b>90%</b>. Check your workbook for your section's λmax.</div>
+</div></details>
+
+<details class="sec" id="c6"><summary><span class="num">6</span>Ka of a weak electrolyte by conductometry<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<p class="lead">Conductance of acetic acid at several dilutions → α = Λ/Λ₀ → Ka by Ostwald's law.</p>
+<div class="f">κ = G·(l/A) &nbsp;·&nbsp; Λ = 1000κ/C &nbsp;·&nbsp; α = Λ/Λ₀ &nbsp;·&nbsp; Ka = Cα²/(1−α) = CΛ²/[Λ₀(Λ₀−Λ)]</div>
+<ul>
+<li>l/A = <b>cell constant</b>, from KCl: κ(0.1 N KCl) = 12.88×10⁻³ Ω⁻¹cm⁻¹ at 25 °C.</li>
+<li>SI unit of molar conductivity: S m² mol⁻¹ = C V⁻¹ s⁻¹ m² mol⁻¹.</li>
+<li>Platinised Pt electrodes, <b>AC</b> (DC → electrolysis, back EMF/polarisation).</li>
+<li>Strong electrolytes: Λ linear in √C, extrapolate. Weak: steep rise, can't extrapolate → <b>Kohlrausch</b>: Λ₀ = sum of ionic Λ₀. Λ₀(AcOH) = 390.8 Ω⁻¹cm² at 25 °C.</li>
+<li>Kohlrausch needed for weak (NH₄OH), not strong (KOH, LaCl₃, CH₃COONa).</li>
+</ul>
+<div class="mcq"><b>Past:</b> chloroacetic acid Λ = 109, Λ₀ = 40.2 + 348.8 = 389 → α = <b>0.28</b> · BaCl₂ 145.2 / (127.2 + 2×76.3) = <b>0.519</b> · more ions → higher Λ: [Cr(NH₃)₅NO₂]₃[Co(NO₂)₆]₂ &gt; K₂[Cu(C₂O₄)₂] &gt; K[Co(NH₃)₂(NO₂)₄] &gt; [Fe(NH₃)₃(NO₂)₃]</div>
+</div></details>
+
+<details class="sec" id="c7"><summary><span class="num">7</span>Heisenberg uncertainty via single-slit diffraction<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<p class="lead">Slit width a fixes Δx; the spread of the central maximum gives Δpₓ; their product ≈ h ≥ ħ/2.</p>
+<div class="f">a sinθ = mλ (minima) &nbsp;·&nbsp; Δx = a &nbsp;·&nbsp; Δpₓ ≈ p sinθ₁ = (h/λ)(λ/a) = h/a &nbsp;·&nbsp; Δx·Δpₓ ≈ h</div>
+<ul>
+<li>p = h/λ. sinθ₁ ≈ y₁/D (y₁ = centre to first minimum, D = slit–screen distance).</li>
+<li>Central max width = 2λD/a. <b>Narrower slit → wider pattern</b> (smaller Δx, larger Δp).</li>
+<li>Red vs green laser: red gives wider pattern, product still ≈ h. a = λD/y₁.</li>
+<li>h = 6.626×10⁻³⁴ J s; ħ = h/2π.</li>
+</ul>
+<div class="mcq">Not in the uploaded notes; from standard theory. Check against your workbook.</div>
+</div></details>
+
+<details class="sec" id="c8"><summary><span class="num">8</span>Identification of organic compounds<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<p class="lead">Which test gives which colour: acids, carbohydrates, aldehydes/ketones.</p>
+<table><tr><th>Acid</th><th>Test</th><th>Observation</th></tr>
+<tr><td>Any RCOOH</td><td>NaHCO₃</td><td>Brisk effervescence (CO₂)</td></tr>
+<tr><td>Oxalic</td><td>Neutral soln + CaCl₂</td><td>White ppt (Ca oxalate)</td></tr>
+<tr><td>Citric</td><td>Neutral soln + CaCl₂, heat</td><td>White ppt (Ca citrate) on heating</td></tr>
+<tr><td>Tartaric</td><td>Tollens' (ammoniacal AgNO₃)</td><td>Silver mirror</td></tr>
+<tr><td>Succinic</td><td>Resorcinol + conc. H₂SO₄, then NaOH</td><td>Dark reddish brown → yellowish-green fluorescence</td></tr></table>
+<p>Neutral solution: salt + NH₃, heat off excess. Citric = 3 –COOH + 1 –OH (tricarboxylic).</p>
+<table><tr><th>Test</th><th>Reagent</th><th>Positive</th></tr>
+<tr><td>Molisch (all carbs)</td><td>α-naphthol + conc. H₂SO₄</td><td>Red-violet ring</td></tr>
+<tr><td>Fehling (reducing)</td><td>A: CuSO₄; B: NaOH + Na-K tartrate</td><td>Red <b>Cu₂O</b>: glucose, fructose. Sucrose/starch: none</td></tr>
+<tr><td>Seliwanoff</td><td>Resorcinol + conc. HCl, boil</td><td>Fructose deep red fast; glucose light pink slowly</td></tr>
+<tr><td>Iodine</td><td>I₂ solution</td><td>Starch blue; sucrose no blue</td></tr>
+<tr><td>2,4-DNP</td><td>Brady's reagent</td><td>Orange ppt for aldehyde/ketone C=O</td></tr></table>
+</div></details>
+
+<details class="sec" id="c9"><summary><span class="num">D</span>Demos: Schiff base, TLC, polarimetry<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<ul>
+<li>Aldehyde + amine → imine (Schiff base). 2 salicylaldehyde + ethylenediamine, <b>ground in a mortar</b> → bright yellow ligand → + Cu(OAc)₂·H₂O → Cu(II) complex. Solvent-free = green.</li>
+<li><b>TLC</b>: silica (polar) stationary, hexane/ethyl acetate mobile. Rf = d<sub>compound</sub>/d<sub>solvent front</sub>. <b>More polar → lower Rf</b>: acetophenone &gt; m-nitroacetophenone &gt; benzoic acid. Rf A 0.6, B 0.2, C 0.3 → polarity B &gt; C &gt; A. More ethyl acetate raises all Rf. Seen under UV.</li>
+<li><b>Polarimetry</b>: [α] = α<sub>obs</sub>/(l·c), l in dm. Sucrose (+) → invert sugar (−).</li>
+</ul></div></details>
+
+<details class="sec" id="c10"><summary><span class="num">★</span>Last-minute sheet and traps<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<table><tr><th>Exp</th><th>Must-know</th><th>Number / colour</th></tr>
+<tr><td>Hardness</td><td>1:1, pH 10, EBT</td><td>Wine red → blue</td></tr>
+<tr><td>Iodometry</td><td>Cu ≡ hypo 1:1; KSCN</td><td>Dirty blue → colourless</td></tr>
+<tr><td>pH curve</td><td>pH(V<sub>eq</sub>/2) = pKa</td><td>Equivalence pH &gt; 7</td></tr>
+<tr><td>DBA</td><td>Enol → aldol → dehydration</td><td>2 H₂O; 0.906 g/g; M 234</td></tr>
+<tr><td>Colorimetry</td><td>A = εcl at λmax</td><td>A = 1 → 90% absorbed</td></tr>
+<tr><td>Conductometry</td><td>α = Λ/Λ₀; Ka = Cα²/(1−α)</td><td>Λ₀(AcOH) 390.8</td></tr>
+<tr><td>Heisenberg</td><td>Δx = a; Δp = h/a</td><td>Narrow slit → wide max</td></tr>
+<tr><td>Organic</td><td>DNP, Fehling, Molisch</td><td>Orange, red Cu₂O, violet ring</td></tr></table>
+<ul>
+<li>Catalyst lowers Ea, does <b>not</b> change K. K changes only with T. t½ ∝ [A]₀ → zero order.</li>
+<li>Traps: ppm uses CaCO₃ = 100 · hypo, NaOH, Na₂EDTA aren't primary standards · citric isn't dicarboxylic · Fehling ppt is cuprous oxide · polar = lower Rf.</li>
+</ul></div></details>
+
+<h2 style="margin-top:24px">Quick quiz</h2>
+<div class="quiz" id="chem-quiz"></div>
+</section>
+
+<!-- ================= PHYSICS ================= -->
+<section id="phy" class="guide hide">
+<div class="hero">
+<h1>PHY U110 Physics Lab — Compre Guide</h1>
+<div><b>3:00–5:00 PM, 29 Nov</b> · 20 MCQs · 60 marks · <b>+3 / −1</b> · 2 questions per topic</div>
+<div class="meta"><span class="pill">Hall as per list</span><span class="pill">Calculator allowed</span><span class="pill">Answers in BOLD CAPITALS</span><span class="pill">Name, ID, set A/B</span><span class="pill">Blind guess = 0 on average</span></div>
+<div class="progress"><i id="phy-bar"></i></div>
+<div style="font-size:.85rem;color:var(--muted);margin-top:4px"><span id="phy-count">0</span> topics done · rule out one option before guessing</div>
+<div class="toc" id="phy-toc"></div>
+</div>
+
+<details class="sec" id="p1"><summary><span class="num">0</span>Error analysis and graphs<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<ul><li><b>Systematic</b>: one direction, calibration/technique (Millikan's air viscosity). Not removed by averaging.</li><li><b>Random</b>: scatter both ways (reaction time). Reduced by repeating.</li><li>Single reading: error = least count.</li></ul>
+<div class="f">Q̄ = (1/N)ΣQᵢ &nbsp;·&nbsp; d = √[(1/N)Σ(Qᵢ−Q̄)²] &nbsp;·&nbsp; Q = Q̄ ± d &nbsp;·&nbsp; % error = (d/Q̄)×100</div>
+<table><tr><th>Q</th><th>Error</th></tr><tr><td>x ± y</td><td>ΔQ = √(Δx² + Δy²)</td></tr><tr><td>xy, x/y</td><td>ΔQ/Q = √[(Δx/x)² + (Δy/y)²]</td></tr><tr><td>xⁿ</td><td>ΔQ/Q = nΔx/x</td></tr><tr><td>ln x</td><td>ΔQ = Δx/x</td></tr><tr><td>eˣ</td><td>ΔQ/Q = Δx</td></tr></table>
+<div class="f">Least squares: m = [NΣxy − ΣxΣy] / [NΣx² − (Σx)²] &nbsp;·&nbsp; c = (Σy − mΣx)/N</div>
+<div class="mcq"><b>Manual exercises:</b> 100±2 − 96±2 = <b>4 ± 2.83</b> · 50±1 / 3±0.2 = <b>16.7 ± 1.2</b> · V = L³, L = 2±0.01 → <b>1.5%</b> · e = 1.591±0.002 → <b>0.126%</b> · R = 140 ± 0.2 cm → 0.143%</div>
+</div></details>
+
+<details class="sec" id="p2"><summary><span class="num">1</span>Coupled pendulums<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<div class="f">ω₁ = ω₀ = √(mgL/I) &nbsp;·&nbsp; ω₂ = √(ω₀² + 2kℓ²/I)</div>
+<table><tr><th>Mode</th><th>Excite</th><th>Frequency</th></tr><tr><td>In-phase</td><td>Both same way; spring unstretched</td><td>ω₀, independent of ℓ</td></tr><tr><td>Out-of-phase</td><td>Opposite ways; phase π</td><td>ω₂ &gt; ω₀, rises with ℓ</td></tr></table>
+<ul><li>Beats: lift A, hold B. Fast period 4π/(ω₁+ω₂); energy swaps every 2π/(ω₂−ω₁) = ΔT.</li><li>n coupled oscillators → n normal modes; same frequency, fixed phase in a mode.</li><li>Approximations: small angle, x = θL, horizontal massless spring, no damping. Damping → decaying envelope.</li><li>Time 20 oscillations; best accuracy with ℓ somewhat less than L.</li></ul>
+</div></details>
+
+<details class="sec" id="p3"><summary><span class="num">2</span>Velocity of sound with a CRO<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<div class="f">y = 2A sin kx cos ωt &nbsp;·&nbsp; nodes at x = nλ/2 &nbsp;·&nbsp; v = fλ</div>
+<ul><li>Node–node = λ/2; node–antinode = λ/4. Board = displacement node; mic senses pressure.</li><li>1–10 kHz, board ~1 m away. Record ≥ 5 nodes, 3 frequencies.</li><li>Lissajous (external trigger, speaker → X, mic → Y): 0° line +slope, 90°/270° ellipse, 180° line −slope. Same pattern to same pattern = <b>λ</b>.</li><li>Measure nodes (sharper), keep spot intensity low.</li><li>v rises with T (~0.6 m/s per °C) and humidity; pressure no effect.</li><li>4 cycles of 400 Hz on 10 div → 10 ms → <b>1 ms/div</b>.</li></ul>
+</div></details>
+
+<details class="sec" id="p4"><summary><span class="num">3</span>Melde's experiment<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<div class="f">v = √(T/μ) &nbsp;·&nbsp; ν = (n/2L)√(T/μ)</div>
+<ul><li>n loops = nth mode; frequencies are integer multiples.</li><li>40 g + 10 g peg ≈ 0.5 N → fundamental at ~20 cm, ~5 harmonics in 1.5 m.</li><li>Loop length λ/2 ∝ √T. Lower T → shorten string. T₁ &lt; T₂ on same L → more loops at T₁.</li><li>Heavy fork keeps frequency steady; DC oscillator maintains vibration.</li><li>Precautions: string horizontal, same plane as pulley, peg still.</li></ul>
+</div></details>
+
+<details class="sec" id="p5"><summary><span class="num">4</span>LCR resonance<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<div class="f">I₀ = ε₀/√[R² + (ωL − 1/ωC)²] &nbsp;·&nbsp; ν₀ = 1/(2π√LC) &nbsp;·&nbsp; FWHM = R/L &nbsp;·&nbsp; Q = (1/R)√(L/C)</div>
+<ul><li>L ≈ 0.01 H, C ≈ 0.1 µF → ν₀ ≈ 5 kHz. Analogy: L↔m, R↔damping, 1/C↔k.</li><li>Series: Z = R at resonance, max current, in phase (acceptor). Parallel: min current (rejector).</li><li>Capacitor: current leads V by π/2; inductor: V leads current by π/2.</li><li>Larger R → lower, broader peak; ν₀ unchanged. P̄ = V<sub>rms</sub>²/R; half power at ω₀ ± γ/2.</li></ul>
+</div></details>
+
+<details class="sec" id="p6"><summary><span class="num">5</span>Planck's constant<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<div class="f">U(ν) ≈ (8πhν³/c³) e<sup>−hν/kT</sup> &nbsp;⇒&nbsp; ln I<sub>ph</sub> = −(hν/k)(1/T) + const</div>
+<ul><li>Slope of ln I vs 1/T = −hν/k → h = |slope|·k/ν. Use <b>kelvin</b>.</li><li>R = R₀(1 + αT + βT²), α = 5.24×10⁻³, β = 0.70×10⁻⁶; T read from R vs T calibration.</li><li>Variac 80 → 220 V in 20 V steps; red, green, blue filters.</li><li>Higher ν filter → lower I<sub>ph</sub>, steeper slope. Lamp is not a perfect black body.</li></ul>
+</div></details>
+
+<details class="sec" id="p7"><summary><span class="num">6</span>Newton's rings<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<div class="f">Dark: r<sub>m</sub>² = mλR &nbsp;·&nbsp; D<sub>m</sub>² = 4mλR &nbsp;·&nbsp; R = (D<sub>m+p</sub>² − D<sub>m</sub>²)/(4pλ)</div>
+<ul><li>Sodium λ ≈ 589.3 nm; light at 45° plate; R ~ 100 cm.</li><li>Centre dark (t = 0, only λ/2 phase shift). Rings crowd outward (r ∝ √m). Area between rings = πλR.</li><li>Liquid of index μ: D² = 4mλR/μ (rings shrink). White light → few coloured rings. Transmitted → bright centre.</li><li>Move microscope one way only (backlash); start ~20th ring.</li></ul>
+</div></details>
+
+<details class="sec" id="p8"><summary><span class="num">7</span>Diffraction grating<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<div class="f">d sinθ = mλ &nbsp;·&nbsp; D = m/(d cosθ) &nbsp;·&nbsp; R = λ/Δλ = Nm &nbsp;·&nbsp; θ = (θ<sub>L</sub> − θ<sub>R</sub>)/2</div>
+<ul><li>Calibrate d with Hg lines, then measure Na D₁, D₂ (589.0, 589.6 nm; Δλ 6 Å; 3p splitting 0.0021 eV).</li><li>N to resolve D lines in 1st order ≈ <b>982</b>.</li><li>Normal incidence: telescope 90° → reflect slit onto crosswire (45°) → rotate table 45°.</li><li>Read both verniers; lamp warms ~5 min; 2nd order = more dispersion, dimmer.</li></ul>
+</div></details>
+
+<details class="sec" id="p9"><summary><span class="num">8a</span>Simple pendulum<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<div class="f">T = 2π√(L/g) &nbsp;·&nbsp; T² = (4π²/g)L &nbsp;·&nbsp; slope = 4π²/g</div>
+<ul><li>L = thread + bob radius. Amplitude &lt; 10–15°. 16 oscillations, 5 lengths (50–90 cm). Start at mean position.</li><li>Vernier: LC = 1 MSD − 1 VSD = 0.1 mm (10 VSD = 9 MSD). Positive zero error subtracted, negative added.</li></ul>
+</div></details>
+
+<details class="sec" id="p10"><summary><span class="num">8b</span>Kater's pendulum<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<div class="f">g = 8π² / [ (T₁² + T₂²)/(l₁ + l₂) + (T₁² − T₂²)/(l₁ − l₂) ] &nbsp;→ (T₁≈T₂) &nbsp;g = 8π²(l₁ + l₂)/(T₁² + T₂²)</div>
+<ul><li>1.20 m rod, W₁/W₂ (metal/wood), knife edges K₁, K₂ facing each other. CG by balancing on a wedge.</li><li>No need for I or exact CG; T₁ = T₂ → l₁ + l₂ is equivalent length.</li><li>15, 20, 25 oscillations from each edge; edges parallel; small amplitude; glass surface on rigid support.</li></ul>
+</div></details>
+
+<details class="sec" id="p11"><summary><span class="num">★</span>Formula sheet and strategy<label class="done"><input type="checkbox">done</label></summary><div class="body">
+<table><tr><th>Exp</th><th>Relation</th><th>Graph</th></tr>
+<tr><td>Coupled</td><td>ω₂ = √(ω₀² + 2kℓ²/I)</td><td>Beat 2π/(ω₂−ω₁)</td></tr>
+<tr><td>Sound</td><td>v = fλ, nodes λ/2</td><td>0° → 0° = λ</td></tr>
+<tr><td>Melde</td><td>ν = (n/2L)√(T/μ)</td><td>—</td></tr>
+<tr><td>LCR</td><td>ν₀ = 1/2π√LC</td><td>Series max, parallel min</td></tr>
+<tr><td>Planck</td><td>slope −hν/k</td><td>ln I vs 1/T</td></tr>
+<tr><td>Newton</td><td>D² = 4mλR</td><td>D² vs m, slope 4λR</td></tr>
+<tr><td>Grating</td><td>d sinθ = mλ, R = Nm</td><td>—</td></tr>
+<tr><td>Pendulums</td><td>T² = 4π²L/g; Kater</td><td>T² vs L</td></tr></table>
+<ul><li>First pass: sure answers. Second pass: eliminate, then guess. Last 10 min: copy in BOLD CAPITALS.</li><li>Traps: °C in 1/T · forgetting bob radius · radius vs diameter · λ/2 vs λ.</li></ul>
+</div></details>
+
+<h2 style="margin-top:24px">Quick quiz</h2>
+<div class="quiz" id="phy-quiz"></div>
+</section>
+</main>
+
+<footer>Lab Saar · CHEM U110 + PHY U110 compre companion · built from the 2026–27 handouts, lab manual, notes and past papers · All the best! 🤞</footer>
+
+<script>
+const Q={chem:[
+["EBT colour at the end point of the EDTA titration is",["Wine red","Blue","Colourless","Yellow"],1,"Free EBT is blue; metal–EBT is wine red."],
+["50 mL water needs 12.0 mL of 0.01 M EDTA. Hardness (ppm CaCO₃)?",["120","240","96","480"],1,"0.12 mmol × 100 = 12 mg in 50 mL = 240 mg/L."],
+["In iodometry, KSCN is added to",["Oxidise hypo","Reduce I₂","Release iodine adsorbed on CuI","Remove O₂"],2,"CuI → CuSCN frees trapped iodine."],
+["Moles of hypo per mole of Cu²⁺",["½","1","2","4"],1,"2Cu²⁺ ≡ I₂ ≡ 2S₂O₃²⁻."],
+["Weak acid pKa 4.76. pH at half-neutralisation?",["2.38","4.76","7.00","9.24"],1,"[A⁻] = [HA] so pH = pKa."],
+["Mechanism order for dibenzalacetone",["Aldol, enolisation, dehydration","Enolisation, aldol, dehydration","Dehydration, aldol, enolisation","Enolisation, dehydration, aldol"],1,"Enolate forms, attacks PhCHO, then loses water."],
+["10% transmittance means absorbance",["0.1","0.9","1","2"],2,"A = log(100/10) = 1."],
+["AC is used in conductometry to",["Improve meter accuracy","Avoid electrolysis and polarisation","Lower resistance","Heat the solution"],1,"DC electrolyses the solution and sets up a back EMF."],
+["Narrower slit in the single-slit experiment",["Narrows the central max","Widens the central max","Changes λ","No effect"],1,"Smaller Δx → larger Δpₓ."],
+["Lowest Rf on silica TLC",["Acetophenone","m-Nitroacetophenone","Benzoic acid","Hexane"],2,"Most polar, binds silica most."],
+["Red precipitate in Fehling's test is",["Cupric hydroxide","Cuprous hydroxide","Cupric oxide","Cuprous oxide"],3,"Cu₂O."],
+["Which is NOT a dicarboxylic acid?",["Oxalic","Tartaric","Citric","Succinic"],2,"Citric has three –COOH."]],
+phy:[
+["x = 100 ± 2, y = 96 ± 2. Error in x − y is",["0","2","2.83","4"],2,"√(2² + 2²) = 2.83."],
+["Which coupled-pendulum mode is independent of spring position ℓ?",["Out-of-phase","In-phase","Both","Neither"],1,"Spring never stretches in the in-phase mode."],
+["Distance between successive nodes",["λ/4","λ/2","λ","2λ"],1,"Standing wave nodes are λ/2 apart."],
+["Lissajous figure for 180° phase difference",["Circle","Ellipse","Line, +slope","Line, −slope"],3,"Opposite phase gives a negative-slope line."],
+["Melde: tension ×4 at fixed frequency, loop length",["Halves","Doubles","Quadruples","Unchanged"],1,"λ/2 ∝ √T."],
+["Increasing R in series LCR",["Raises ν₀","Lowers ν₀","Broadens peak, ν₀ same","Sharpens peak"],2,"FWHM = R/L; ν₀ = 1/2π√LC."],
+["Slope of ln I<sub>ph</sub> vs 1/T is",["hν/k","−hν/k","−k/hν","h/kν"],1,"ln I = −(hν/k)(1/T) + c."],
+["Newton's rings: 10th dark ring D² = 0.236 cm², λ = 589 nm. R ≈",["50 cm","100 cm","150 cm","200 cm"],1,"R = D²/4mλ ≈ 100 cm."],
+["Lines needed to resolve Na doublet in 1st order",["98","491","982","1964"],2,"N = λ/Δλ = 589.3/0.6."],
+["T² vs L slope 4.0 s²/m. g ≈",["9.6","9.8","9.87","10.1"],2,"g = 4π²/4.0."],
+["Central spot in Newton's rings (reflected light) is dark because",["Lens is thick there","Extra π phase change on reflection","Light is absorbed","Rings overlap"],1,"t = 0 but λ/2 path from the phase change."],
+["Kater's pendulum advantage",["No stopwatch needed","No need to know I or exact CG","Works at large angles","Needs no knife edges"],1,"Reversible pendulum removes I."]]};
+
+function buildQuiz(g){
+ const box=document.getElementById(g+'-quiz');let score=0,done=0;
+ const sc=document.createElement('div');sc.className='score';
+ const upd=()=>sc.textContent=`Score ${score}/${done} · ${Q[g].length-done} left`;
+ Q[g].forEach((q,i)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<b>Q${i+1}.</b> ${q[0]}<div class="opts"></div><div class="why">✔ ${String.fromCharCode(65+q[2])}. ${q[3]}</div>`;
+  const o=d.querySelector('.opts');
+  q[1].forEach((t,j)=>{const b=document.createElement('button');b.className='o';b.innerHTML=`${String.fromCharCode(65+j)}. ${t}`;
+   b.onclick=()=>{if(d.classList.contains('answered'))return;d.classList.add('answered');done++;
+    if(j===q[2]){score++;b.classList.add('right')}else{b.classList.add('wrong');o.children[q[2]].classList.add('right')}upd()};o.appendChild(b)});
+  box.appendChild(d)});
+ upd();box.appendChild(sc);
+}
+function store(k,v){try{v===undefined?null:localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}}
+['chem','phy'].forEach(g=>{
+ buildQuiz(g);
+ const secs=[...document.querySelectorAll('#'+g+' details.sec')],toc=document.getElementById(g+'-toc');
+ const refresh=()=>{const n=secs.filter(s=>s.querySelector('summary input').checked).length;
+  document.getElementById(g+'-count').textContent=`${n}/${secs.length}`;document.getElementById(g+'-bar').style.width=(100*n/secs.length)+'%'};
+ secs.forEach(s=>{
+  const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.querySelector('summary').childNodes[1].textContent.trim();
+  a.onclick=()=>s.open=true;toc.appendChild(a);
+  const cb=s.querySelector('summary input');cb.checked=store('ls-'+s.id)==='1';
+  cb.addEventListener('click',e=>e.stopPropagation());
+  cb.addEventListener('change',()=>{store('ls-'+s.id,cb.checked?'1':'0');refresh()});
+ });refresh();
+});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+ document.querySelectorAll('.guide').forEach(s=>s.classList.toggle('hide',s.id!==t.dataset.g));window.scrollTo(0,0)});
+const dk=document.getElementById('dark');
+if(store('ls-dark')==='1')document.body.classList.add('dark');
+dk.onclick=()=>{document.body.classList.toggle('dark');store('ls-dark',document.body.classList.contains('dark')?'1':'0')};
+document.getElementById('search').addEventListener('input',e=>{
+ const v=e.target.value.trim().toLowerCase();
+ document.querySelectorAll('.guide details.sec').forEach(s=>{
+  const hit=!v||s.textContent.toLowerCase().includes(v);s.classList.toggle('hide',!hit);if(v&&hit)s.open=true;if(!v)s.open=false});
+ if(v){const cur=document.querySelector('.guide:not(.hide)');if(![...cur.querySelectorAll('details.sec')].some(s=>!s.classList.contains('hide'))){
+  const other=cur.id==='chem'?'phy':'chem';document.querySelector(`.tab[data-g=${other}]`).click()}}
+});
+</script>
+</body>
+</html>
